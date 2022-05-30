@@ -76,4 +76,35 @@
 ![image](https://user-images.githubusercontent.com/83913056/170949045-091f4542-4924-41fc-b2d2-07764ce68b38.png)
 * 의류 추천 위해 웹 크롤링 시행. 이를 통해 얻은 의류 정보는 주기적으로 엑셀로 변환 및 DB에 저장
 * 위 이미지는 엑셀로 변환된 의류 정보에 해당<br><br>
-![image](https://user-images.githubusercontent.com/83913056/170949581-0a8d99af-37f6-498f-b831-e1f0622e2f4e.png)
+```python
+def getColorName(R,G,B): 
+    minimum = 10000
+    for i in range(len(csv)):
+        d = abs(R- int(csv.loc[i,"R"])) + abs(G- int(csv.loc[i,"G"]))+ abs(B- int(csv.loc[i,"B"]))
+        if(d<=minimum):
+            minimum = d
+            cname = csv.loc[i,"color_name"]
+    return cname
+```
+* 크롤링된 의류 이미지는 위 이미지처럼 색상 도출 AI 프로그램에 대입하여 이미지에서 도출되는 2가지 색상을 얻음<br><br>
+![image](https://user-images.githubusercontent.com/83913056/170965912-a78f3b61-a685-45d9-b806-0f6d4cf12746.png)
+* 참고로 색상은 138개로 구분되며, 색상에 대한 정보는 별도의 엑셀 파일에 저장되어 있음 
+
+### * 색상 선정 및 최종 의류 추천 과정
+* 색상 도출 AI 프로그램을 통해 가장 높게 나온 의류 이미지 내 2가지 색상 중 1개를 관리자 최종 선정
+* 그 이유는 가장 높게 나온 2가지의 색상은 배경 색상 및 류의 색상에 해당되기 때문
+* 의류 이미지마다 배경 색상의 비율이 더 높을 수 있고, 의류의 색상의 비율이 더 높을 수 있음
+* 이에 따라 관리자가 1개의 색상만 최종적으로 선별
+* 처음부터 가장 많이 차지하는 1가지 색상만 도출 시 의류 색상이 아닌 배경 색상을 얻는 문제가 생길 수 있음
+* 최종 선정된 의류 색상이 DB에 반영
+```python
+for i in range(len(color_list)) :
+        if((color_list[i] == "red") or (color_list[i] == "tomatto") or (color_list[i] == "Coral") 
+            or (color_list[i] == "Dark orange") or (color_list[i] == "Orange") 
+            or (color_list[i] == "a misty rose") or (color_list[i] == "Linen")): 
+            # write() 함수를 통해 어울리는 tone을 넣어준다.
+            f.write(color_list[i] + ',' + 'ws' + ',' + '' + ',' + '' + ',' + ''+ '\n')
+```
+* 위 이미지와 같이 DB에 저장된 의류 색상이 피부톤 종류 중 무엇에 적합한가를 매칭시켜 해당 색상에 어울리는 피부톤 종류의 결과를 DB에 저장<br><br>
+![image](https://user-images.githubusercontent.com/83913056/170969169-93061fa7-425a-4c9d-ab13-befd7a0d811e.png)
+* 위와 같이 사용자의 사이즈와 피부톤을 DB에 저장되어 있는 각 의류의 사이즈와 의류 색상에 적합한 피부톤과 비교하여 일치한 것이 있다면 이를 사용자에게 추천
