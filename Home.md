@@ -1,3 +1,11 @@
+## * 시연 영상
+<p align="center">
+ <img src="https://user-images.githubusercontent.com/83913056/172153984-a27ca99b-73be-4bc7-8c06-9a493ee1a17c.gif">
+ <img src="https://user-images.githubusercontent.com/83913056/172154181-4998efcf-6df2-46d9-b4d0-90fd0d00bae1.gif">
+ <img src="https://user-images.githubusercontent.com/83913056/172154402-b28e4b46-0479-46bd-8ca1-39563115674a.gif"><br>
+상단의 이미지는 봄 웜톤, 여름 쿨톤, 가을 웜톤, 겨울 쿨톤 순서대로 보여준다.
+</p>
+
 # 1) 참여 학회 및 논문
 ## 1. 참여 학회
 * 한국산학기술학회 및 한국디지털정책학회
