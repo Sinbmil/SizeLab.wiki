@@ -12,6 +12,7 @@
 <p align="center">
  <img src="https://user-images.githubusercontent.com/83913056/172154402-b28e4b46-0479-46bd-8ca1-39563115674a.gif">
  <br> 상단의 이미지는 봄 웜톤, 여름 쿨톤, 가을 웜톤, 겨울 쿨톤 순서대로 보여준다.
+ <br> 사용자가 정보 변경을 통해서 해당 톤을 선택하면 그 톤의 대한 옷을 추천해준다.
 </p>
 
 
