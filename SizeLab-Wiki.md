@@ -55,7 +55,7 @@
 * Back End Sub PA
 * 논문 보조저자
 
-## *프로젝트 수행 역할
+### *프로젝트 수행 역할
 * [Front End] - HTML 활용 웹 기획 및 구축 Main 담당
 * [Back End] - PHP 활용 서버 구축 Sub 담당
 * [Back End] - MySQL 활용 DB 구축 Sub 담당
@@ -68,7 +68,7 @@
 * Back End Sub PA
 * 논문 보조저자
 
-## *프로젝트 수행 역할
+### *프로젝트 수행 역할
 * [Front End] - HTML 활용 웹 기획 및 구축 Sub 담당
 * [Back End] - PHP 활용 서버 구축 Sub 담당
 * [Back End] - MySQL 활용 DB 구축 Sub 담당
